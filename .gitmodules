@@ -10,3 +10,6 @@
 [submodule "apps/journal"]
 	path = apps/journal
 	url = https://github.com/aust-1/journal.git
+[submodule "apps/mithridate"]
+	path = apps/mithridate
+	url = https://github.com/arthurom1/MITHRIDATE.git
