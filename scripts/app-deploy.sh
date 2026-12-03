@@ -75,8 +75,10 @@ if [[ "$ALL" == "1" && -n "$TARGET" ]] || [[ "$ALL" == "0" && -z "$TARGET" ]]; t
 fi
 
 # container_state <id> : « healthy » | « unhealthy » | « starting » | « running » | « exited:<code> » | …
+# Un conteneur arrêté est jugé sur son code de sortie, même si son image déclare un HEALTHCHECK
+# (le dernier statut de santé reste figé, souvent « unhealthy », après la fin d'un one-shot).
 container_state() {
-  docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}:{{.State.ExitCode}}' "$1"
+  docker inspect -f '{{if and (eq .State.Status "running") .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}:{{.State.ExitCode}}' "$1"
 }
 
 # wait_healthy <dossier> : attend que tous les conteneurs du projet soient sains.

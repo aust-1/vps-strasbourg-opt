@@ -38,7 +38,7 @@ problem() {
 }
 
 container_state() {
-  docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}:{{.State.ExitCode}}' "$1"
+  docker inspect -f '{{if and (eq .State.Status "running") .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}:{{.State.ExitCode}}' "$1"
 }
 
 # compose_health <dossier> : « <sains>/<total> » sur stdout ; code 0 si tous sains et total > 0.
