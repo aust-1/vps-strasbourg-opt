@@ -7,3 +7,6 @@
 [submodule "apps/documentation"]
 	path = apps/documentation
 	url = https://github.com/aust-1/lectures-notes.git
+[submodule "apps/journal"]
+	path = apps/journal
+	url = https://github.com/aust-1/journal.git

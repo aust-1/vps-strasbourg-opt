@@ -61,6 +61,7 @@ Sous-modules git : chaque dossier est la racine du dépôt de l'app.
 | `apps/bourse-tracker` | [`aust-1/bourse-tracker`](https://github.com/aust-1/bourse-tracker)    | Suivi d'un PEA (ordres, valeur, alertes)        | `bourse.eliott-roussille.fr`                      |
 | `apps/portfolio`      | [`aust-1/portfolio`](https://github.com/aust-1/portfolio)              | Site personnel (SvelteKit prérendu)             | `eliott-roussille.fr`, `www.eliott-roussille.fr`  |
 | `apps/documentation`  | [`aust-1/lectures-notes`](https://github.com/aust-1/lectures-notes)    | Notes de cours (site Docusaurus)                | `docs.eliott-roussille.fr`                        |
+| `apps/journal`        | [`aust-1/journal`](https://github.com/aust-1/journal)                  | Journal chiffré de bout en bout (PWA, Android)  | `journal.eliott-roussille.fr`                     |
 
 Le dossier `apps/documentation` ne porte pas le nom de son dépôt (`lectures-notes`) : c'est le
 nom du dossier qui sert de nom de projet compose et de route. Ajouter ou retirer une app :

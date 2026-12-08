@@ -79,6 +79,18 @@ scripts/check.sh
 secret versionné, contrat de chaque app/service (alias en double, ports publiés, `docker.sock`,
 nom de projet, cible du `reverse_proxy`), validité de la configuration Caddy assemblée.
 
+## Journal (`apps/journal`)
+
+Un seul compte, créé depuis le navigateur avec une invitation à usage unique (30 min) :
+
+```bash
+cd apps/journal && docker compose exec journal node apps/server/src/cli.ts create-invite
+```
+
+Les données sont chiffrées de bout en bout : aucune commande serveur ne peut les lire ni les
+rouvrir. TOTP perdu (`reset-totp`), mot de passe perdu, sauvegarde et restauration du volume
+`journal_data` : `apps/journal/docs/runbook.md`.
+
 ## Statistiques de visite (Rybbit)
 
 Tableau de bord : <https://analytics.eliott-roussille.fr> (`services/rybbit`). Le DNS de ce
